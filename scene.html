@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Nurburgring GP</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/scene.css">
+
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/gh/c-frame/aframe-cursor-teleport@1.6.0/dist/aframe-cursor-teleport-component.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.7.0/dist/aframe-extras.min.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@5.0.0/dist/aframe-event-set-component.min.js"></script>
+
+    <script src="js/components.js"></script>
+    <script src="js/scene.js"></script>
+</head>
+
+<body>
+
+    <div id="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">LOADING TRACK</div>
+        <div class="loading-subtext">Downloading 3D models and textures...</div>
+    </div>
+    <!-- 2D HUD Layer -->
+    <div id="ui-layer"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; padding: 30px; box-sizing: border-box; display: flex; justify-content: space-between; font-family: 'Montserrat', sans-serif;">
+        <div style="flex: 1; display: flex; align-items: flex-start;">
+            <button id="logout-btn"
+                style="padding: 10px 25px; background-color: #e3000f; color: white; border: none; border-radius: 5px; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: bold; cursor: pointer; pointer-events: auto; box-shadow: 2px 2px 5px rgba(0,0,0,0.5); text-transform: uppercase; transition: transform 0.2s, background-color 0.2s;"
+                onmouseover="this.style.backgroundColor='#ff1a2b'; this.style.transform='scale(1.05)';"
+                onmouseout="this.style.backgroundColor='#e3000f'; this.style.transform='scale(1)';">
+                Logout
+            </button>
+        </div>
+        <div id="player-nickname"
+            style="flex: 1; text-align: center; font-size: 28px; font-weight: 700; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); letter-spacing: 2px;">
+            NICKNAME
+        </div>
+        <div id="explore-counter"
+            style="flex: 1; text-align: right; font-size: 24px; font-weight: 700; color: #00ff66; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
+            Cars explored: 0 / 8
+        </div>
+    </div>
+
+    <!-- Shadow Settings Menu-->
+    <div id="shadow-menu-container"
+        style="position: absolute; right: 30px; top: 50%; transform: translateY(-50%); z-index: 100; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; align-items: flex-end; pointer-events: auto;">
+
+        <button id="shadow-toggle-btn"
+            style="padding: 10px 20px; background-color: rgba(26, 26, 26, 0.9); color: white; border: 2px solid #555; border-radius: 5px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.2s; box-shadow: 2px 2px 5px rgba(0,0,0,0.5);">
+            Shadows: High ▼
+        </button>
+
+        <div id="shadow-options"
+            style="display: none; flex-direction: column; background-color: rgba(26, 26, 26, 0.9); border: 2px solid #333; border-radius: 5px; margin-top: 5px; overflow: hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.5);">
+            <button class="shadow-btn" data-res="2048"
+                style="padding: 10px 30px; background: transparent; color: #e3000f; border: none; border-bottom: 1px solid #333; font-family: 'Montserrat', sans-serif; font-weight: bold; cursor: pointer; transition: 0.2s;">High</button>
+            <button class="shadow-btn" data-res="1024"
+                style="padding: 10px 30px; background: transparent; color: white; border: none; border-bottom: 1px solid #333; font-family: 'Montserrat', sans-serif; font-weight: bold; cursor: pointer; transition: 0.2s;">Mid</button>
+            <button class="shadow-btn" data-res="512"
+                style="padding: 10px 30px; background: transparent; color: white; border: none; font-family: 'Montserrat', sans-serif; font-weight: bold; cursor: pointer; transition: 0.2s;">Low</button>
+        </div>
+
+    </div>
+
+    <a-scene cursor="rayOrigin: mouse" gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/v1/decoders/;"
+        shadow="type: pcfsoft">
+
+        <a-assets>
+            <audio id="ambient-sound" src="assets/sound/ambient/ambient_cars_sound.mp3" preload="auto"
+                crossorigin="anonymous"></audio>
+            <audio id="supra-engine" src="assets/sound/cars/toyota_supra_engine.mp3" preload="auto"
+                crossorigin="anonymous"></audio>
+            <audio id="helicopter-sound" src="assets/sound/helicopter/helicopter_sound.mp3" preload="auto"
+                crossorigin="anonymous">
+            </audio>
+
+            <img id="sky" src="assets/textures/sky.jpg">
+
+            <a-asset-item src="assets/track/nurburgring_gp_2022_layout/scene.glb" id="track"></a-asset-item>
+
+            <a-asset-item src="assets/cars/2021_ferrari_sf90_spider/scene.glb"
+                id="car_ferrari_sf90_spider"></a-asset-item>
+            <a-asset-item src="assets/cars/2016_mansory_mercedes-amg_gt_s/scene.glb"
+                id="car_mansory_mercedes_amg_gt_s"></a-asset-item>
+            <a-asset-item src="assets/cars/toyotagr_supra_gt300/scene.glb" id="car_toyotagr_supra_gt300"></a-asset-item>
+            <a-asset-item src="assets/cars/1996_bmw_850csi_e31/scene.glb" id="car_1996_bmw_850csi_e31"></a-asset-item>
+            <a-asset-item src="assets/cars/2020_aston_martin_victor/scene.glb"
+                id="car_2020_aston_martin_victor"></a-asset-item>
+            <a-asset-item src="assets/cars/aston_martin_vulcan/scene.glb" id="car_aston_martin_vulcan"></a-asset-item>
+            <a-asset-item src="assets/cars/ford_mustang_john_bowe_1969/scene.glb"
+                id="car_ford_mustang_john_bowe_1969"></a-asset-item>
+            <a-asset-item src="assets/cars/porsche_911_gt3/scene.glb" id="car_porsche_911_gt3"></a-asset-item>
+
+
+            <a-asset-item src="assets/helicopter/scene.glb" id="helicop"></a-asset-item>
+            <a-asset-item src="assets/animals/pigeon/scene.gltf" id="pigeon"></a-asset-item>
+            <a-asset-item src="assets/peoples/man_mvp/scene.glb" id="man_mvp"></a-asset-item>
+            <a-asset-item src="assets/peoples/man_photograph/scene.glb" id="man_photograph"></a-asset-item>
+            <a-asset-item src="assets/peoples/women_mvp/scene.glb" id="women_mvp"></a-asset-item>
+            <a-asset-item src="assets/peoples/racer_shark/scene.glb" id="racer_shark"></a-asset-item>
+            <a-asset-item src="assets/peoples/michelin/scene.glb" id="michelin"></a-asset-item>
+        </a-assets>
+
+        <!-- Sun shadows -->
+        <a-light type="ambient" color="#fff" intensity="0.6"></a-light>
+
+        <a-light id="sun" type="directional" position="-15 20 15" intensity="1.5" light="castShadow: true; 
+                        shadowMapHeight: 2048; 
+                        shadowMapWidth: 2048; 
+                        shadowCameraLeft: -25; 
+                        shadowCameraRight: 25; 
+                        shadowCameraBottom: -25; 
+                        shadowCameraTop: 25; 
+                        shadowBias: -0.0005">
+        </a-light>
+
+        <a-entity simple-rain="count: 1000; speed: 0.5" position="0 0 0"></a-entity>
+
+        <a-entity id="environment-group">
+            <a-sound src="#ambient-sound" autoplay="true" positional="false" loop="true" volume="2"></a-sound>
+            <a-gltf-model src="#track" position="-38 -2.7 -145" shadow="receive: true"></a-gltf-model>
+            <a-sky src="#sky"></a-sky>
+        </a-entity>
+
+        <a-entity id="cars-group" position="0 0 0">
+            <a-gltf-model src="#car_ferrari_sf90_spider" position="-20.05 1.45 -20.67" scale="100 100 100"
+                shadow="cast: true" car-ui-target="#ferrari-ui" class="interactive-car"></a-gltf-model>
+            <a-entity id="ferrari-ui" position="-20.05 5.5 -20.67" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="FERRARI SF90 SPIDER" color="#e3000f" align="center" position="0 0.9 0.05" width="5.5"
+                        font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 2021\nEngine: 4.0L V8 Twin-Turbo + EV\nPower: 986 HP\n\nStunning hybrid supercar combining extreme performance with open-top driving."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model src="#car_mansory_mercedes_amg_gt_s" position="-16.36 1.32 -21.42" scale="100 100 100"
+                shadow="cast: true" car-ui-target="#mercedes-ui" class="interactive-car"></a-gltf-model>
+            <a-entity id="mercedes-ui" position="-16.36 5.5 -21.42" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="MANSORY MERCEDES AMG GT S" color="#e3000f" align="center" position="0 0.9 0.05"
+                        width="5.5" font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 2016\nEngine: 4.0L V8 Biturbo\nPower: 730 HP\n\nAggressive carbon fiber widebody design with significantly tuned engine by Mansory."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model src="#car_porsche_911_gt3" position="-10.80 1.16 -21.79" scale="85 85 85" shadow="cast: true"
+                car-ui-target="#porsche-ui" class="interactive-car"></a-gltf-model>
+            <a-entity id="porsche-ui" position="-10.80 5.5 -21.79" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="PORSCHE 911 GT3" color="#e3000f" align="center" position="0 0.9 0.05" width="5.5"
+                        font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 2022\nEngine: 4.0L Flat-6\nPower: 502 HP\n\nA track-focused masterpiece delivering pure driving emotion with an astonishing engine."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model src="#car_2020_aston_martin_victor" position="2.46 0.89 -18.04" scale="80 80 80"
+                shadow="cast: true" rotation="0 -10 0" car-ui-target="#victor-ui"
+                class="interactive-car"></a-gltf-model>
+            <a-entity id="victor-ui" position="2.46 5.5 -18.04" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="ASTON MARTIN VICTOR" color="#e3000f" align="center" position="0 0.9 0.05" width="5.5"
+                        font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 2020\nEngine: 7.3L V12\nPower: 836 HP\n\nA one-off retro-styled monster inspired by the V8 Vantage of the 1970s and 1980s."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model src="#car_aston_martin_vulcan" position="-2.23 1.04 -22.24" rotation="0 -10 0"
+                shadow="cast: true" car-ui-target="#vulcan-ui" class="interactive-car"></a-gltf-model>
+            <a-entity id="vulcan-ui" position="-2.23 5.5 -22.24" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="ASTON MARTIN VULCAN" color="#e3000f" align="center" position="0 0.9 0.05" width="5.5"
+                        font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 2015\nEngine: 7.0L V12\nPower: 820 HP\n\nA track-only supercar that delivers extreme aerodynamic downforce and raw atmospheric V12 power."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model src="#car_1996_bmw_850csi_e31" position="-6.11 1.08 -22.47" scale="0.35 0.35 0.35"
+                shadow="cast: true" car-ui-target="#bmw-ui" class="interactive-car"></a-gltf-model>
+            <a-entity id="bmw-ui" position="-6.11 5.5 -22.47" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="BMW 850CSI (E31)" color="#e3000f" align="center" position="0 0.9 0.05" width="5.5"
+                        font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 1996\nEngine: 5.6L V12\nPower: 381 HP\n\nThe ultimate grand tourer of the 90s, featuring timeless styling, pop-up headlights, and a glorious V12."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model src="#car_toyotagr_supra_gt300" position="-14.49 1.31 10.85" rotation="0.91 160 0"
+                shadow="cast: true" sound="src: #supra-engine; autoplay: false; loop: false; volume: 1"
+                delayed-sound="delay: 12000" car-ui-target="#supra-ui" class="interactive-car"></a-gltf-model>
+            <a-entity id="supra-ui" position="-14.49 5.5 10.85" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="TOYOTA GR SUPRA GT300" color="#e3000f" align="center" position="0 0.9 0.05"
+                        width="5.5" font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 2020\nEngine: 5.4L V8\nPower: 500+ HP\n\nBuilt for the Japanese Super GT series. Features extreme aero and a swapped V8 engine."
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+            <a-gltf-model id="mustang-model" src="#car_ford_mustang_john_bowe_1969" position="-3.51 0.95 -5.56"
+                shadow="cast: true" scale="0.01 0.01 0.01" rotation="-1.42 -90 0.06" car-ui-target="#mustang-ui"
+                class="interactive-car">
+            </a-gltf-model>
+            <a-entity id="mustang-ui" position="-3.51 5 -5.56" look-at-camera>
+                <a-plane class="interactive-ui" color="#1a1a1a" opacity="0.8" width="3.7" height="2.6" position="0 0 0">
+                    <a-text value="FORD MUSTANG" color="#e3000f" align="center" position="0 0.9 0.05" width="5.5"
+                        font="https://cdn.aframe.io/fonts/mozillavr.fnt"></a-text>
+                    <a-text
+                        value="Year: 1969\nEngine: 5.0L V8\nPower: 450 HP\n\nLegendary Australian Touring Car champion. A true beast on the track!"
+                        color="white" position="-1.65 -0.1 0.05" width="3.3" line-height="45"></a-text>
+                    <a-text value="[ Press E or Click to close ]" color="#aaaaaa" align="center" position="0 -1.0 0.05"
+                        width="2.5"></a-text>
+                </a-plane>
+            </a-entity>
+
+
+        </a-entity>
+
+
+
+
+        <a-entity id="characters-group" position="0 0 0">
+            <a-gltf-model src="#man_mvp" position="-3.7 1.9 -3.4" scale="1 1 1" animation-mixer shadow="cast: true"
+                class="solid" data-radius="1.2"></a-gltf-model>
+            <a-gltf-model src="#women_mvp" position="-3.05 1.9 -3.24" scale="0.9 0.9 0.9" animation-mixer
+                shadow="cast: true" class="solid" data-radius="1.2"></a-gltf-model>
+            <a-gltf-model src="#man_photograph" position="-2.5 1.65 -0.85" shadow="cast: true" scale="0.08 0.08 0.08"
+                rotation="0 240 0" animation-mixer class="solid" data-radius="1.2"></a-gltf-model>
+
+            <a-gltf-model src="#helicop" position="-30.5 62.7 19.8" shadow="cast: true" scale="5 5 5" rotation="0 270 0"
+                animation-mixer sound="src: #helicopter-sound;
+                            autoplay: true;
+                            loop: true;
+                            positional: true;
+                            volume: 1;
+                            refDistance: 30;
+                            maxDistance: 300;
+                            rolloffFactor: 2;" animation="property: position; 
+                            from: -30.5 62.7 19.8; 
+                            to: -29.5 62.7 -600; 
+                            dur: 24000;
+                            delay: 30000; 
+                            loop: false; 
+                            dir: alternate; 
+                            easing: linear"></a-gltf-model>
+
+            <a-gltf-model src="#michelin" scale="1.5 1.5 1.5" animation-mixer shadow="cast: true" circle-motion="
+                            radius:5;
+                            speed:0.20;
+                            centerX:9;
+                            centerZ:-32.1;
+                            y:3.16;
+                            rotationOffset:240"></a-gltf-model>
+
+            <a-gltf-model src="#pigeon" position="-15.37 1.34 4.01" rotation="0 120 0" animation-mixer animation="property: position; 
+                            from: -15.37 1.34 4.01; 
+                            to: 50.72 50.3 4.01; 
+                            dur: 12000;
+                            delay: 17700; 
+                            loop: false; 
+                            dir: alternate; 
+                            easing: linear"></a-gltf-model>
+
+            <a-gltf-model src="#racer_shark" position="-22.72 1.74 -5.18" scale="0.9 0.9 0.9" shadow="cast: true"
+                animation-mixer animation="property: position; 
+                            from: -22.72 1.74 -5.18; 
+                            to: -22.72 3.3 100; 
+                            dur: 70000; 
+                            loop: false; 
+                            dir: alternate; 
+                            easing: linear"></a-gltf-model>
+        </a-entity>
+
+        <a-entity id="cameraRig" cursor-teleport="cameraRig: #cameraRig; cameraHead: #head" simple-collider>
+            <a-entity id="head" position="0 2.5 0" camera look-controls="reverseMouseDrag: true">
+
+                <a-entity cursor="fuse: false" keyboard-interact="key: e" position="0 0 -1"
+                    geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+                    material="color: white; shader: flat" raycaster="objects: .interactive-car, .interactive-ui">
+                </a-entity>
+
+            </a-entity>
+        </a-entity>
+
+    </a-scene>
+</body>
+
+</html>

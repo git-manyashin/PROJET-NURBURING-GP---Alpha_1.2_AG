@@ -1,0 +1,11 @@
+Model Information:
+* title:	Nurburgring GP 2022 layout
+* source:	https://sketchfab.com/3d-models/nurburgring-gp-2022-layout-5993aa0140764b4ea23bb285d23aa57e
+* author:	Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Nurburgring GP 2022 layout" (https://sketchfab.com/3d-models/nurburgring-gp-2022-layout-5993aa0140764b4ea23bb285d23aa57e) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

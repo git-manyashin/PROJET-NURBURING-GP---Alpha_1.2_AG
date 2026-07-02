@@ -1,0 +1,11 @@
+Model Information:
+* title:	1996 BMW 850CSi (E31)
+* source:	https://sketchfab.com/3d-models/1996-bmw-850csi-e31-f4a831ecb5c1492c8fef8030d913aaa8
+* author:	OUTPISTON (https://sketchfab.com/outpiston)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1996 BMW 850CSi (E31)" (https://sketchfab.com/3d-models/1996-bmw-850csi-e31-f4a831ecb5c1492c8fef8030d913aaa8) by OUTPISTON (https://sketchfab.com/outpiston) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)

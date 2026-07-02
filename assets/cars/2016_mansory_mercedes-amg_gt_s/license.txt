@@ -1,0 +1,11 @@
+Model Information:
+* title:	2016 Mansory Mercedes-AMG GT S
+* source:	https://sketchfab.com/3d-models/2016-mansory-mercedes-amg-gt-s-7c9588bf4838471bb1814a80450c0773
+* author:	Ddiaz Design (https://sketchfab.com/ddiaz-design)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2016 Mansory Mercedes-AMG GT S" (https://sketchfab.com/3d-models/2016-mansory-mercedes-amg-gt-s-7c9588bf4838471bb1814a80450c0773) by Ddiaz Design (https://sketchfab.com/ddiaz-design) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)

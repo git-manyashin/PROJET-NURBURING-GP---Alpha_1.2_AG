@@ -1,0 +1,48 @@
+/* Loading screen styles */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0a0a0c; /* Dark background matching the login page */
+    z-index: 9999; /* Display above all other UI elements */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Orbitron', 'Montserrat', sans-serif;
+    transition: opacity 0.8s ease; /* Smooth fade-out animation */
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 0, 60, 0.2);
+    border-radius: 50%;
+    border-top-color: #ff003c; /* Neon red color */
+    animation: spin-loader 1s linear infinite;
+    margin-bottom: 25px;
+}
+
+.loading-text {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ff003c;
+}
+
+.loading-subtext {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #a1a1a6;
+    margin-top: 10px;
+}
+
+@keyframes spin-loader {
+    to {
+        transform: rotate(360deg);
+    }
+}

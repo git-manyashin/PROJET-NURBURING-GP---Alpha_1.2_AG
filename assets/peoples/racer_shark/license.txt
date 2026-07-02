@@ -1,0 +1,11 @@
+Model Information:
+* title:	TCCS Racer Shark
+* source:	https://sketchfab.com/3d-models/tccs-racer-shark-8c01959a009a4bf8ac7b30735b9f0a7c
+* author:	tccsdan (https://sketchfab.com/tccsdan)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "TCCS Racer Shark" (https://sketchfab.com/3d-models/tccs-racer-shark-8c01959a009a4bf8ac7b30735b9f0a7c) by tccsdan (https://sketchfab.com/tccsdan) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
